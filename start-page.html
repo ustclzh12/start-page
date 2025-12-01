@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科研导航 - Research Start</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-sub: #7f8c8d;
+            --accent: #3498db; /* 科研蓝 */
+            --hover-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 顶部搜索栏区域 */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 40px;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.2);
+        }
+
+        .search-engines {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 14px;
+            color: var(--text-sub);
+        }
+
+        .engine-btn {
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 15px;
+            transition: all 0.2s;
+        }
+
+        .engine-btn.active, .engine-btn:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        /* 分类标题 */
+        .category-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 30px 0 15px;
+            padding-left: 10px;
+            border-left: 4px solid var(--accent);
+            color: var(--text-main);
+        }
+
+        /* 网格布局 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 15px;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--hover-shadow);
+            border-color: #e1e8ed;
+        }
+
+        .card img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .card span {
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* 针对特殊链接的高亮 */
+        .highlight-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+            border: 1px solid #d6e9f9;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 搜索区域 -->
+    <div class="header">
+        <h1>Research Start</h1>
+        <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="输入关键词并回车..." onkeydown="handleSearch(event)">
+        </div>
+        <div class="search-engines">
+            <span class="engine-btn active" onclick="setEngine('https://scholar.google.com/scholar?q=')">Google Scholar</span>
+            <span class="engine-btn" onclick="setEngine('https://kns.cnki.net/kns8/defaultresult/index?k=')">中国知网</span>
+            <span class="engine-btn" onclick="setEngine('https://www.bing.com/search?q=')">必应 Bing</span>
+            <span class="engine-btn" onclick="setEngine('https://www.deepseek.com/search?q=')">DeepSeek</span>
+        </div>
+    </div>
+
+    <!-- 1. 政务与官方机构 -->
+    <div class="category-title">政务与官方机构</div>
+    <div class="grid">
+        <a href="https://www.most.gov.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.most.gov.cn&sz=32"><span>科学技术部</span></a>
+        <a href="https://www.mct.gov.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.mct.gov.cn&sz=32"><span>文化和旅游部</span></a>
+        <a href="https://www.miit.gov.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.miit.gov.cn&sz=32"><span>工信部</span></a>
+        <a href="http://www.moe.gov.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.moe.gov.cn&sz=32"><span>教育部</span></a>
+        <a href="https://www.mot.gov.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.mot.gov.cn&sz=32"><span>交通运输部</span></a>
+        <a href="https://www.cas.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.cas.cn&sz=32"><span>中国科学院</span></a>
+        <a href="http://www.sasac.gov.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.sasac.gov.cn&sz=32"><span>国资委</span></a>
+        <a href="http://www.scio.gov.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.scio.gov.cn&sz=32"><span>国新办</span></a>
+        <a href="https://www.12371.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.12371.cn&sz=32"><span>共产党员网</span></a>
+    </div>
+
+    <!-- 2. 学术搜索与数据库 -->
+    <div class="category-title">学术搜索与数据库</div>
+    <div class="grid">
+        <a href="https://www.cnki.net/" target="_blank" class="card highlight-card"><img src="https://www.google.com/s2/favicons?domain=www.cnki.net&sz=32"><span>中国知网</span></a>
+        <a href="https://scholar.google.com/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=scholar.google.com&sz=32"><span>Google Scholar</span></a>
+        <a href="https://www.gtarsc.com/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.gtarsc.com&sz=32"><span>CSMAR 数据库</span></a>
+        <a href="https://www.cnrds.com/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.cnrds.com&sz=32"><span>CNRDS 数据平台</span></a>
+        <a href="https://www.incopat.com/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.incopat.com&sz=32"><span>incoPat 专利检索</span></a>
+        <a href="https://www.cnipa.gov.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.cnipa.gov.cn&sz=32"><span>国家知识产权局</span></a>
+        <a href="http://www.stats.gov.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.stats.gov.cn&sz=32"><span>国家统计局</span></a>
+        <a href="http://www.ucdrs.net/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.ucdrs.net&sz=32"><span>图书馆参考咨询</span></a>
+    </div>
+
+    <!-- 3. AI 工具箱 -->
+    <div class="category-title">AI 科研助手</div>
+    <div class="grid">
+        <a href="https://www.deepseek.com/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.deepseek.com&sz=32"><span>DeepSeek</span></a>
+        <a href="https://kimi.moonshot.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=kimi.moonshot.cn&sz=32"><span>Kimi 智能助手</span></a>
+        <a href="https://metaso.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=metaso.cn&sz=32"><span>秘塔 AI 搜索</span></a>
+        <a href="https://chatglm.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=chatglm.cn&sz=32"><span>智谱清言</span></a>
+        <a href="https://yuanbao.tencent.com/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=yuanbao.tencent.com&sz=32"><span>腾讯元宝</span></a>
+        <a href="https://aistudio.google.com/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=aistudio.google.com&sz=32"><span>Google AI Studio</span></a>
+    </div>
+
+    <!-- 4. 学习与云服务 -->
+    <div class="category-title">学习与云服务</div>
+    <div class="grid">
+        <!-- 用户特别指定的链接 -->
+        <a href="https://ustclzh12.github.io/english-learning/" target="_blank" class="card highlight-card"><img src="https://github.com/fluidicon.png" alt="icon"><span>English Learning</span></a>
+        
+        <a href="https://pan.cstcloud.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=pan.cstcloud.cn&sz=32"><span>科技云盘</span></a>
+        <a href="https://mail.cstnet.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=mail.cstnet.cn&sz=32"><span>中科院邮箱</span></a>
+        <a href="https://www.zxx.edu.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.zxx.edu.cn&sz=32"><span>中小学智慧教育</span></a>
+        <a href="https://www.bilibili.com/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.bilibili.com&sz=32"><span>Bilibili</span></a>
+        <a href="https://www.youtube.com/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=www.youtube.com&sz=32"><span>YouTube</span></a>
+        <a href="http://open.nlc.cn/" target="_blank" class="card"><img src="https://www.google.com/s2/favicons?domain=open.nlc.cn&sz=32"><span>国图公开课</span></a>
+    </div>
+
+</div>
+
+<script>
+    let currentEngine = 'https://scholar.google.com/scholar?q=';
+
+    function setEngine(url) {
+        currentEngine = url;
+        // 更新按钮样式
+        const btns = document.querySelectorAll('.engine-btn');
+        btns.forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('onclick').includes(url)) {
+                btn.classList.add('active');
+            }
+        });
+        // 聚焦输入框
+        document.getElementById('searchInput').focus();
+    }
+
+    function handleSearch(event) {
+        if (event.key === 'Enter') {
+            const query = document.getElementById('searchInput').value;
+            if (query) {
+                window.open(currentEngine + encodeURIComponent(query), '_blank');
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
